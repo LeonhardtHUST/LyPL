@@ -49,6 +49,32 @@ LyPL-NA v1 is incompatible with GNU GPLv2, GNU GPLv3 and GNU AGPLv3 because they
 2. Include the complete [English text](sources/LyPL-NA-v1-en-GB.md) and fill in the project notice in [Appendix A.2](sources/LyPL-NA-v1-en-GB.md#a2-project-notice)
 3. Use a [Licence or License badge](docs/badges.md) and the [agent policy specimen](sources/LyPL-NA-v1-en-GB.md#a3-agent-policy) if helpful
 
+### Download the licence
+
+Run one of the following commands from your repository root. Use `LICENSE` for plain text or `LICENSE.md` for Markdown, in line with [GitHub's guidance on licence files](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
+
+**Linux / macOS**
+
+```bash
+# Plain text
+curl -fsSL https://github.com/LeonhardtHUST/LyPL/releases/latest/download/LyPL-NA-v1-en-GB.txt -o LICENSE
+
+# Or Markdown
+curl -fsSL https://github.com/LeonhardtHUST/LyPL/releases/latest/download/LyPL-NA-v1-en-GB.md -o LICENSE.md
+```
+
+**Windows (PowerShell)**
+
+```powershell
+# Plain text
+Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/LeonhardtHUST/LyPL/releases/latest/download/LyPL-NA-v1-en-GB.txt" -OutFile LICENSE
+
+# Or Markdown
+Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/LeonhardtHUST/LyPL/releases/latest/download/LyPL-NA-v1-en-GB.md" -OutFile LICENSE.md
+```
+
+Record the exact version downloaded in your project notice. To pin v1.0, replace `/latest/download/` with `/download/v1.0/` in the URL.
+
 Anyone may copy and distribute the complete licence document unchanged; see D.1–D.6 for format conversions, reference translations and proposed revisions. See Clauses 6–10 for termination, patent claims and warranty terms.
 
 Repository maintenance: [release checklist (Chinese)](docs/RELEASING.md) | [guide for agents](AGENTS.md)

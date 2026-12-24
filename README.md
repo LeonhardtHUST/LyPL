@@ -49,6 +49,32 @@ LyPL-NA v1 与 GNU GPLv2、GNU GPLv3、GNU AGPLv3 不兼容，因为这些许可
 2. 随作品提供完整的[英文原文](sources/LyPL-NA-v1-en-GB.md)，按[附录 A.2](sources/LyPL-NA-v1-zh-Hans.md#a2-项目-notice-范本)填写项目通知
 3. 按需使用 [Licence 或 License 徽章](docs/badges.md) 及[智能体策略范本](sources/LyPL-NA-v1-zh-Hans.md#a3-智能体策略范本)
 
+### 下载许可证
+
+在项目根目录执行下列任意一种下载命令。纯文本保存为 `LICENSE`，Markdown 保存为 `LICENSE.md`；两者均为常见的仓库许可证文件命名方式，参见 [GitHub 许可证文件指南](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)。
+
+**Linux / macOS**
+
+```bash
+# 纯文本
+curl -fsSL https://github.com/LeonhardtHUST/LyPL/releases/latest/download/LyPL-NA-v1-en-GB.txt -o LICENSE
+
+# 或者，Markdown
+curl -fsSL https://github.com/LeonhardtHUST/LyPL/releases/latest/download/LyPL-NA-v1-en-GB.md -o LICENSE.md
+```
+
+**Windows（PowerShell）**
+
+```powershell
+# 纯文本
+Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/LeonhardtHUST/LyPL/releases/latest/download/LyPL-NA-v1-en-GB.txt" -OutFile LICENSE
+
+# 或者，Markdown
+Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/LeonhardtHUST/LyPL/releases/latest/download/LyPL-NA-v1-en-GB.md" -OutFile LICENSE.md
+```
+
+下载后，在项目通知中注明实际采用的许可证版本。如需固定 v1.0，将 URL 中的 `/latest/download/` 换为 `/download/v1.0/`。
+
 任何人均可原样复制、分发完整的许可证文档；格式转换、参考翻译及修订建议见 D.1 至 D.6。许可终止、专利请求与担保规定见第 6 至 10 条。
 
 维护本仓库：[发布清单](docs/RELEASING.md) | [智能体工作说明](AGENTS.md)
