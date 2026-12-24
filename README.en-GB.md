@@ -2,7 +2,7 @@
 
 [![Licence | LyPL-NA v1](assets/badges/licence-lypl-na-v1.svg)](sources/LyPL-NA-v1-en-GB.md)　[简体中文](README.md) | English (UK)
 
-LyPL-NA v1 is a **reciprocal, source-available licence that permits commercial use**. It protects source access and community contributions, excludes specified parties including Anthropic, PBC, and restricts processing by Claude and other Restricted Anthropic Models.
+LyPL-NA v1 is a **source-available licence with copyleft provisions that permits commercial use**. It protects source access and community contributions, excludes specified parties including Anthropic, PBC, and restricts processing by Claude and other Restricted Anthropic Models.
 
 [Governing English text](sources/LyPL-NA-v1-en-GB.md) | [Simplified Chinese reference translation](sources/LyPL-NA-v1-zh-Hans.md) | [Release downloads](https://github.com/LeonhardtHUST/LyPL/releases)
 
@@ -12,7 +12,7 @@ LyPL-NA v1 is a **reciprocal, source-available licence that permits commercial u
 
 Eligible recipients may run, study, modify and distribute works, including commercially, and sell copies, products or services. The licence is royalty-free; upstream contributions are voluntary. (Clauses 2 and 3)
 
-## Source reciprocity
+## Copyleft
 
 | What you do | Source requirements |
 | --- | --- |
