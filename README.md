@@ -95,3 +95,7 @@ Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/LeonhardtHUST/LyPL/r
 任何人均可原样复制、分发完整的许可证文档；格式转换、参考翻译及修订建议见 D.1 至 D.6。许可终止、专利请求与担保规定见第 6 至 10 条。
 
 维护本仓库：[发布清单](docs/RELEASING.md) | [智能体工作说明](AGENTS.md)
+
+## 仓库工具的许可
+
+本仓库自有发布与格式转换工具采用 [LyPL-NA v1](LICENSE.md)，适用范围见 [NOTICE.md](NOTICE.md)。许可证文档本身的复制、分发与修改适用准据文本 D.1–D.6。

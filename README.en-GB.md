@@ -95,3 +95,7 @@ Record the exact version downloaded in your project notice. To pin v1.0, replace
 Anyone may copy and distribute the complete licence document unchanged; see D.1–D.6 for format conversions, reference translations and proposed revisions. See Clauses 6–10 for termination, patent claims and warranty terms.
 
 Repository maintenance: [release checklist (Chinese)](docs/RELEASING.md) | [guide for agents](AGENTS.md)
+
+## Licence for repository tooling
+
+Original release and format-conversion tooling is licensed under [LyPL-NA v1](LICENSE.md); see [NOTICE.md](NOTICE.md) for scope. The licence document itself remains subject to D.1–D.6 of the governing text.
