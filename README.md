@@ -2,7 +2,7 @@
 
 [![License | LyPL-NA v1](assets/badges/license-lypl-na-v1.svg)](sources/LyPL-NA-v1-en-GB.md)　简体中文 | [English (UK)](README.en-GB.md)
 
-LyPL-NA v1 是一项**允许商用、要求互惠的源代码可用（source-available）许可证**。它保护源码及社区贡献，排除 Anthropic, PBC 等特定主体，并限制 Claude 等受限模型对作品的使用。
+LyPL-NA v1 是一项**允许商用、具有传染性（Copyleft）的源代码可用（source-available）许可证**。它保护源码及社区贡献，排除 Anthropic, PBC 等特定主体，并限制 Claude 等受限模型对作品的使用。
 
 [英文准据文本](sources/LyPL-NA-v1-en-GB.md) | [简体中文参考译本](sources/LyPL-NA-v1-zh-Hans.md) | [发行版下载](https://github.com/LeonhardtHUST/LyPL/releases)
 
@@ -12,12 +12,12 @@ LyPL-NA v1 是一项**允许商用、要求互惠的源代码可用（source-ava
 
 符合资格的接收者无须支付许可费，可运行、研究、修改和分发作品，销售副本、产品和服务。向上游提交修改出于自愿。（第 2、3 条）
 
-## 源码互惠
+## 许可证传染性（Copyleft）
 
 | 使用方式 | 源码交付要求 |
 | --- | --- |
 | 原样转发上游源码 | 转交收到的该版源码材料及必要通知；第 4.1(b) 条所列情形另行处理 |
-| 分发修改版、组合作品、适用的目标代码或 AI 材料 | 采用同一版本许可证，提供完整对应源码 |
+| 分发修改版、组合作品、适用的目标代码或 AI 材料 | 沿用本许可证的同一版本，提供完整对应源码 |
 | 通过网络提供修改版或组合作品的功能 | 为符合资格的外部用户提供免费取得并保存实际访问版本完整对应源码的途径 |
 
 分发时须保留署名、通知和完整许可证，标明修改及其日期或发布版本。不得对接收者已取得的许可权利增设限制。
