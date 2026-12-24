@@ -1,0 +1,62 @@
+name: Build licence formats
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'sources/**'
+      - 'scripts/**'
+      - '.github/workflows/formats.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  convert-and-verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - name: Check out the exact revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install readers, fonts and converters
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-venv fonts-noto-core fonts-noto-mono fonts-noto-cjk texinfo libreoffice-writer poppler-utils docbook-xml docbook5-xml libxml2-utils texlive-xetex texlive-lang-chinese texlive-latex-extra lmodern
+          version=3.1.11.1
+          archive="pandoc-${version}-linux-amd64.tar.gz"
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/jgm/pandoc/releases/download/$version/$archive"
+          echo "07635f6953201ee261bf90e821b8fe36c045e5a6fbae2ae6b1c2127715432942  $archive" | sha256sum -c -
+          tar -xzf "$archive" "pandoc-$version/bin/pandoc"
+          echo "$RUNNER_TEMP/pandoc-$version/bin" >> "$GITHUB_PATH"
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/lypl-venv"
+          "$RUNNER_TEMP/lypl-venv/bin/pip" install -r "$GITHUB_WORKSPACE/scripts/format-requirements.txt"
+          echo "$RUNNER_TEMP/lypl-venv/bin" >> "$GITHUB_PATH"
+      - name: Convert both languages and cross-check the actual output files
+        run: python scripts/build_formats.py
+      - name: Check XML schemas and typeset the standalone LaTeX
+        shell: bash
+        run: |
+          set -euo pipefail
+          rng=$(find /usr/share/xml/docbook/schema/rng/5.0 -name docbook.rng -print -quit)
+          test -s "$rng"
+          for lang in en-GB zh-Hans; do
+            base="dist/LyPL-NA-v1-$lang"
+            xmllint --nonet --noout --valid "$base.db4.xml"
+            xmllint --nonet --noout --relaxng "$rng" "$base.db5.xml"
+            xelatex -interaction=nonstopmode -no-shell-escape -halt-on-error -output-directory="$RUNNER_TEMP" "$base.tex" > "$RUNNER_TEMP/$lang.typeset.log" || { tail -80 "$RUNNER_TEMP/$lang.typeset.log"; exit 1; }
+            if grep -F 'Missing character:' "$RUNNER_TEMP/LyPL-NA-v1-$lang.log"; then exit 1; fi
+          done
+          (cd dist && sha256sum --check SHA256SUMS)
+      - name: Upload the inspected files (does not publish a release)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lypl-na-v1-formats
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 30

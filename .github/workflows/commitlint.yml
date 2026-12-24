@@ -1,0 +1,43 @@
+name: Commit lint
+on:
+  push:
+    branches: ['**']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  commitlint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Validate commits
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$BASE" ]]; then
+            base="$BASE"
+          elif [[ -n "$BEFORE" && ! "$BEFORE" =~ ^0+$ ]]; then
+            base="$BEFORE"
+          else
+            base=""
+          fi
+          if [[ -n "$base" ]]; then
+            git rev-list --reverse "$base..$HEAD_SHA" > /tmp/lypl-commits
+          else
+            git rev-list --reverse "$HEAD_SHA" > /tmp/lypl-commits
+          fi
+          while IFS= read -r rev; do
+            git show --no-patch --format=%B "$rev" | npm exec -- commitlint --verbose
+          done < /tmp/lypl-commits
