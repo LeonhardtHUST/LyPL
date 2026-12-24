@@ -1,0 +1,106 @@
+name: Publish verified licence release
+on:
+  push:
+    branches: [master]
+    paths:
+      - '.github/release/approved-v1.0.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: lypl-na-v1-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'LeonhardtHUST/LyPL' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out exact release approval
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --no-checkout "https://github.com/${GITHUB_REPOSITORY}.git" .
+          git fetch --no-tags origin "$GITHUB_SHA"
+          git checkout --detach "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Authenticate successful format run and approved artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          approval=.github/release/approved-v1.0.json
+          tag=$(jq -er .tag "$approval")
+          commit=$(jq -er .format_commit "$approval")
+          run_id=$(jq -er .format_run_id "$approval")
+          lint_id=$(jq -er .commitlint_run_id "$approval")
+          artifact_id=$(jq -er .artifact_id "$approval")
+          artifact_name=$(jq -er .artifact_name "$approval")
+          test "$tag" = v1.0
+          [[ "$commit" =~ ^[0-9a-f]{64}$ ]]
+          test "$artifact_name" = lypl-na-v1-formats
+          git merge-base --is-ancestor "$commit" "$GITHUB_SHA"
+          test -z "$(git diff --name-only "$commit" "$GITHUB_SHA" -- sources scripts .github/workflows/formats.yml)"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" > "$RUNNER_TEMP/format-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$lint_id" > "$RUNNER_TEMP/lint-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id" > "$RUNNER_TEMP/format-artifact.json"
+          jq -e --arg sha "$commit" --argjson workflow "$(jq .format_workflow_id "$approval")" \
+            '.status == "completed" and .conclusion == "success" and .head_sha == $sha and .head_branch == "master" and .workflow_id == $workflow' "$RUNNER_TEMP/format-run.json"
+          jq -e --arg sha "$commit" '.status == "completed" and .conclusion == "success" and .head_sha == $sha and .name == "Commit lint"' "$RUNNER_TEMP/lint-run.json"
+          jq -e --arg sha "$commit" --arg name "$artifact_name" --arg digest "sha256:$(jq -r .artifact_archive_sha256 "$approval")" --argjson run "$run_id" --argjson bytes "$(jq .artifact_bytes "$approval")" \
+            '.name == $name and .digest == $digest and .size_in_bytes == $bytes and .expired == false and .workflow_run.id == $run and .workflow_run.head_sha == $sha' "$RUNNER_TEMP/format-artifact.json"
+          gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$artifact_name" --dir "$RUNNER_TEMP/release-assets"
+          python3 - "$approval" "$RUNNER_TEMP/release-assets" <<'PY'
+          import json, hashlib, pathlib, re, sys
+          a=json.loads(pathlib.Path(sys.argv[1]).read_text()); d=pathlib.Path(sys.argv[2])
+          def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          names={f"LyPL-NA-v1-{lang}.{ext}" for lang in ("en-GB","zh-Hans") for ext in ("md","txt","texi","tex","html","odt","db4.xml","db5.xml","rst","rtf","pdf")}
+          assert len(names)==a["licence_document_count"]==22
+          assert {p.name for p in d.iterdir()}==names|{"SHA256SUMS","verification.json"}
+          assert all(p.is_file() and not p.is_symlink() for p in d.iterdir())
+          assert digest(d/"SHA256SUMS")==a["checksums_sha256"]
+          rows={}
+          for line in (d/"SHA256SUMS").read_text().splitlines():
+              sha,name=line.split("  ",1); assert re.fullmatch("[0-9a-f]{64}",sha) and name not in rows
+              rows[name]=sha
+          assert set(rows)==names|{"verification.json"}
+          for name,sha in rows.items(): assert digest(d/name)==sha,name
+          for lang,sha in a["source_sha256"].items():
+              assert digest(d/f"LyPL-NA-v1-{lang}.md")==sha
+              assert digest(pathlib.Path("sources")/f"LyPL-NA-v1-{lang}.md")==sha
+          print("Approved artifact exact: 22 formats plus verification and checksums")
+          PY
+      - name: Create a draft, verify all assets, then publish exactly once
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=$(jq -er .tag .github/release/approved-v1.0.json)
+          commit=$(jq -er .format_commit .github/release/approved-v1.0.json)
+          remote="https://github.com/${GITHUB_REPOSITORY}.git"
+          tags=$(git ls-remote --tags "$remote" "refs/tags/$tag")
+          test -z "$tags"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name' > "$RUNNER_TEMP/existing-tags.txt"
+          if grep -Fxq "$tag" "$RUNNER_TEMP/existing-tags.txt"; then
+            echo "Release already exists; refusing overwrite"; exit 1
+          fi
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --draft --target "$commit" \
+            --title 'Luoyu Public Licence (NoANT) v1.0' --notes-file .github/release/v1.0-notes.md "$RUNNER_TEMP"/release-assets/*
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json tagName,isDraft,targetCommitish,assets > "$RUNNER_TEMP/draft.json"
+          jq -e --arg tag "$tag" --arg commit "$commit" '.tagName == $tag and .isDraft == true and .targetCommitish == $commit and (.assets | length) == 24' "$RUNNER_TEMP/draft.json"
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/release-readback"
+          python3 - "$RUNNER_TEMP/release-assets" "$RUNNER_TEMP/release-readback" <<'PY'
+          from pathlib import Path
+          import sys
+          a,b=map(Path,sys.argv[1:])
+          assert {p.name for p in a.iterdir()}=={p.name for p in b.iterdir()}
+          for p in a.iterdir(): assert p.read_bytes()==(b/p.name).read_bytes(),p.name
+          print("All 24 draft attachments read back byte-identical")
+          PY
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json tagName,isDraft,targetCommitish,assets,url > "$RUNNER_TEMP/published.json"
+          jq -e --arg tag "$tag" --arg commit "$commit" '.tagName == $tag and .isDraft == false and .targetCommitish == $commit and (.assets | length) == 24' "$RUNNER_TEMP/published.json"
+          git ls-remote --tags "$remote" "refs/tags/$tag" "refs/tags/$tag^{}" > "$RUNNER_TEMP/published-tag.txt"
+          awk -v expected="$commit" -v direct="refs/tags/$tag" -v peeled="refs/tags/$tag^{}" '$1 == expected && ($2 == direct || $2 == peeled) { found=1 } END { exit !found }' "$RUNNER_TEMP/published-tag.txt"
+          cat "$RUNNER_TEMP/published-tag.txt" "$RUNNER_TEMP/published.json"

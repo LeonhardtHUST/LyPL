@@ -1,0 +1,18 @@
+{
+  "tag": "v1.0",
+  "format_commit": "8eb63a35840fb6cf4d21b28805fd4306ee0a75cdeaf5c598a17e8cba954842eb",
+  "format_run_id": 51485954678,
+  "format_workflow_id": 466250631,
+  "commitlint_run_id": 51485954734,
+  "artifact_name": "lypl-na-v1-formats",
+  "artifact_id": 17728105585,
+  "artifact_archive_sha256": "4afb7c07b2de57212cd6658c4f607d8d5adf3cd15384f44d12b4f67f604a9427",
+  "artifact_bytes": 1086411,
+  "checksums_sha256": "486d0e28dab744235e1d2f3d160445d7924e13e15054ca820a4819335cb1fcb1",
+  "source_sha256": {
+    "en-GB": "d68aea85295ab40dda8c4afe95e5ac0b2d1b764cb6e56a9938f41078fa791077",
+    "zh-Hans": "25aed20b75be676f31c653b6c080fb248bebb1cb09c3db04e48f04c4d629a4f2"
+  },
+  "licence_document_count": 22,
+  "review": "Hosted build and commit lint succeeded; exact archive, checksum inventory, bilingual content and PDF layout independently checked before release approval."
+}
