@@ -49,6 +49,23 @@ LyPL-NA v1 与 GNU GPLv2、GNU GPLv3、GNU AGPLv3 不兼容，因为这些许可
 2. 随作品提供完整的[英文原文](sources/LyPL-NA-v1-en-GB.md)，按[附录 A.2](sources/LyPL-NA-v1-zh-Hans.md#a2-项目-notice-范本)填写项目通知
 3. 按需使用 [Licence 或 License 徽章](docs/badges.md) 及[智能体策略范本](sources/LyPL-NA-v1-zh-Hans.md#a3-智能体策略范本)
 
+### 许可证徽章
+
+选用以下任意样式，两种拼写均标示 LyPL-NA v1。图片 URL 可直接用于 Markdown，点击徽章可查看[英文准据文本](https://github.com/LeonhardtHUST/LyPL/blob/v1.0/sources/LyPL-NA-v1-en-GB.md)。也可在 [徽章指南](docs/badges.md) 中复制完整 Markdown 或下载静态 SVG。
+
+| 样式 | 拼写 | 徽章预览 | 图片 URL |
+| --- | --- | --- | --- |
+| `flat` | Licence | [![Licence: LyPL-NA v1](https://img.shields.io/badge/Licence-LyPL--NA%20v1-165e65?style=flat&labelColor=424854)](https://github.com/LeonhardtHUST/LyPL/blob/v1.0/sources/LyPL-NA-v1-en-GB.md) | `https://img.shields.io/badge/Licence-LyPL--NA%20v1-165e65?style=flat&labelColor=424854` |
+| `flat` | License | [![License: LyPL-NA v1](https://img.shields.io/badge/License-LyPL--NA%20v1-165e65?style=flat&labelColor=424854)](https://github.com/LeonhardtHUST/LyPL/blob/v1.0/sources/LyPL-NA-v1-en-GB.md) | `https://img.shields.io/badge/License-LyPL--NA%20v1-165e65?style=flat&labelColor=424854` |
+| `flat-square` | Licence | [![Licence: LyPL-NA v1](https://img.shields.io/badge/Licence-LyPL--NA%20v1-165e65?style=flat-square&labelColor=424854)](https://github.com/LeonhardtHUST/LyPL/blob/v1.0/sources/LyPL-NA-v1-en-GB.md) | `https://img.shields.io/badge/Licence-LyPL--NA%20v1-165e65?style=flat-square&labelColor=424854` |
+| `flat-square` | License | [![License: LyPL-NA v1](https://img.shields.io/badge/License-LyPL--NA%20v1-165e65?style=flat-square&labelColor=424854)](https://github.com/LeonhardtHUST/LyPL/blob/v1.0/sources/LyPL-NA-v1-en-GB.md) | `https://img.shields.io/badge/License-LyPL--NA%20v1-165e65?style=flat-square&labelColor=424854` |
+| `plastic` | Licence | [![Licence: LyPL-NA v1](https://img.shields.io/badge/Licence-LyPL--NA%20v1-165e65?style=plastic&labelColor=424854)](https://github.com/LeonhardtHUST/LyPL/blob/v1.0/sources/LyPL-NA-v1-en-GB.md) | `https://img.shields.io/badge/Licence-LyPL--NA%20v1-165e65?style=plastic&labelColor=424854` |
+| `plastic` | License | [![License: LyPL-NA v1](https://img.shields.io/badge/License-LyPL--NA%20v1-165e65?style=plastic&labelColor=424854)](https://github.com/LeonhardtHUST/LyPL/blob/v1.0/sources/LyPL-NA-v1-en-GB.md) | `https://img.shields.io/badge/License-LyPL--NA%20v1-165e65?style=plastic&labelColor=424854` |
+| `for-the-badge` | Licence | [![Licence: LyPL-NA v1](https://img.shields.io/badge/Licence-LyPL--NA%20v1-165e65?style=for-the-badge&labelColor=424854)](https://github.com/LeonhardtHUST/LyPL/blob/v1.0/sources/LyPL-NA-v1-en-GB.md) | `https://img.shields.io/badge/Licence-LyPL--NA%20v1-165e65?style=for-the-badge&labelColor=424854` |
+| `for-the-badge` | License | [![License: LyPL-NA v1](https://img.shields.io/badge/License-LyPL--NA%20v1-165e65?style=for-the-badge&labelColor=424854)](https://github.com/LeonhardtHUST/LyPL/blob/v1.0/sources/LyPL-NA-v1-en-GB.md) | `https://img.shields.io/badge/License-LyPL--NA%20v1-165e65?style=for-the-badge&labelColor=424854` |
+| `social` | Licence | [![Licence: LyPL-NA v1](https://img.shields.io/badge/Licence-LyPL--NA%20v1-165e65?style=social&labelColor=424854)](https://github.com/LeonhardtHUST/LyPL/blob/v1.0/sources/LyPL-NA-v1-en-GB.md) | `https://img.shields.io/badge/Licence-LyPL--NA%20v1-165e65?style=social&labelColor=424854` |
+| `social` | License | [![License: LyPL-NA v1](https://img.shields.io/badge/License-LyPL--NA%20v1-165e65?style=social&labelColor=424854)](https://github.com/LeonhardtHUST/LyPL/blob/v1.0/sources/LyPL-NA-v1-en-GB.md) | `https://img.shields.io/badge/License-LyPL--NA%20v1-165e65?style=social&labelColor=424854` |
+
 ### 下载许可证
 
 在项目根目录执行下列任意一种下载命令。纯文本保存为 `LICENSE`，Markdown 保存为 `LICENSE.md`；两者均为常见的仓库许可证文件命名方式，参见 [GitHub 许可证文件指南](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)。
