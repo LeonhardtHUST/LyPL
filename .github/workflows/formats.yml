@@ -31,7 +31,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends python3-venv fonts-noto-core fonts-noto-mono fonts-noto-cjk texinfo libreoffice-writer poppler-utils docbook-xml docbook5-xml libxml2-utils texlive-xetex texlive-lang-chinese texlive-latex-extra lmodern
+          sudo apt-get install -y --no-install-recommends python3-venv fonts-noto-core fonts-noto-mono fonts-noto-cjk texinfo libreoffice-writer poppler-utils docbook-xml docbook5-xml libxml2-utils texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-fonts-recommended lmodern
           version=3.1.11.1
           archive="pandoc-${version}-linux-amd64.tar.gz"
           cd "$RUNNER_TEMP"
