@@ -49,6 +49,23 @@ LyPL-NA v1 is incompatible with GNU GPLv2, GNU GPLv3 and GNU AGPLv3 because they
 2. Include the complete [English text](sources/LyPL-NA-v1-en-GB.md) and fill in the project notice in [Appendix A.2](sources/LyPL-NA-v1-en-GB.md#a2-project-notice)
 3. Use a [Licence or License badge](docs/badges.md) and the [agent policy specimen](sources/LyPL-NA-v1-en-GB.md#a3-agent-policy) if helpful
 
+### Licence badges
+
+Choose any of the following styles in either spelling. Copy the image URL for use in Markdown; the preview links to the [governing English text](https://github.com/LeonhardtHUST/LyPL/blob/v1.0/sources/LyPL-NA-v1-en-GB.md). The [badge guide](docs/badges.md) also provides complete Markdown snippets and local SVGs.
+
+| Style | Spelling | Preview | Image URL |
+| --- | --- | --- | --- |
+| `flat` | Licence | [![Licence: LyPL-NA v1](https://img.shields.io/badge/Licence-LyPL--NA%20v1-165e65?style=flat&labelColor=424854)](https://github.com/LeonhardtHUST/LyPL/blob/v1.0/sources/LyPL-NA-v1-en-GB.md) | `https://img.shields.io/badge/Licence-LyPL--NA%20v1-165e65?style=flat&labelColor=424854` |
+| `flat` | License | [![License: LyPL-NA v1](https://img.shields.io/badge/License-LyPL--NA%20v1-165e65?style=flat&labelColor=424854)](https://github.com/LeonhardtHUST/LyPL/blob/v1.0/sources/LyPL-NA-v1-en-GB.md) | `https://img.shields.io/badge/License-LyPL--NA%20v1-165e65?style=flat&labelColor=424854` |
+| `flat-square` | Licence | [![Licence: LyPL-NA v1](https://img.shields.io/badge/Licence-LyPL--NA%20v1-165e65?style=flat-square&labelColor=424854)](https://github.com/LeonhardtHUST/LyPL/blob/v1.0/sources/LyPL-NA-v1-en-GB.md) | `https://img.shields.io/badge/Licence-LyPL--NA%20v1-165e65?style=flat-square&labelColor=424854` |
+| `flat-square` | License | [![License: LyPL-NA v1](https://img.shields.io/badge/License-LyPL--NA%20v1-165e65?style=flat-square&labelColor=424854)](https://github.com/LeonhardtHUST/LyPL/blob/v1.0/sources/LyPL-NA-v1-en-GB.md) | `https://img.shields.io/badge/License-LyPL--NA%20v1-165e65?style=flat-square&labelColor=424854` |
+| `plastic` | Licence | [![Licence: LyPL-NA v1](https://img.shields.io/badge/Licence-LyPL--NA%20v1-165e65?style=plastic&labelColor=424854)](https://github.com/LeonhardtHUST/LyPL/blob/v1.0/sources/LyPL-NA-v1-en-GB.md) | `https://img.shields.io/badge/Licence-LyPL--NA%20v1-165e65?style=plastic&labelColor=424854` |
+| `plastic` | License | [![License: LyPL-NA v1](https://img.shields.io/badge/License-LyPL--NA%20v1-165e65?style=plastic&labelColor=424854)](https://github.com/LeonhardtHUST/LyPL/blob/v1.0/sources/LyPL-NA-v1-en-GB.md) | `https://img.shields.io/badge/License-LyPL--NA%20v1-165e65?style=plastic&labelColor=424854` |
+| `for-the-badge` | Licence | [![Licence: LyPL-NA v1](https://img.shields.io/badge/Licence-LyPL--NA%20v1-165e65?style=for-the-badge&labelColor=424854)](https://github.com/LeonhardtHUST/LyPL/blob/v1.0/sources/LyPL-NA-v1-en-GB.md) | `https://img.shields.io/badge/Licence-LyPL--NA%20v1-165e65?style=for-the-badge&labelColor=424854` |
+| `for-the-badge` | License | [![License: LyPL-NA v1](https://img.shields.io/badge/License-LyPL--NA%20v1-165e65?style=for-the-badge&labelColor=424854)](https://github.com/LeonhardtHUST/LyPL/blob/v1.0/sources/LyPL-NA-v1-en-GB.md) | `https://img.shields.io/badge/License-LyPL--NA%20v1-165e65?style=for-the-badge&labelColor=424854` |
+| `social` | Licence | [![Licence: LyPL-NA v1](https://img.shields.io/badge/Licence-LyPL--NA%20v1-165e65?style=social&labelColor=424854)](https://github.com/LeonhardtHUST/LyPL/blob/v1.0/sources/LyPL-NA-v1-en-GB.md) | `https://img.shields.io/badge/Licence-LyPL--NA%20v1-165e65?style=social&labelColor=424854` |
+| `social` | License | [![License: LyPL-NA v1](https://img.shields.io/badge/License-LyPL--NA%20v1-165e65?style=social&labelColor=424854)](https://github.com/LeonhardtHUST/LyPL/blob/v1.0/sources/LyPL-NA-v1-en-GB.md) | `https://img.shields.io/badge/License-LyPL--NA%20v1-165e65?style=social&labelColor=424854` |
+
 ### Download the licence
 
 Run one of the following commands from your repository root. Use `LICENSE` for plain text or `LICENSE.md` for Markdown, in line with [GitHub's guidance on licence files](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
