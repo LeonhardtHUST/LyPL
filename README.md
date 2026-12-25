@@ -2,9 +2,11 @@
 
 [![License | LyPL-NA v1](assets/badges/license-lypl-na-v1.svg)](sources/LyPL-NA-v1-en-GB.md)　简体中文 | [English (UK)](README.en-GB.md)
 
+The Luoyu Public Licence (NoANT) is part of the **#NoAnthropic #DeClaude** movement.
+
 LyPL-NA v1 是一项**允许商用、具有传染性（Copyleft）的源代码可用（source-available）许可证**。它保护源码及社区贡献，排除 Anthropic, PBC 等特定主体，并限制 Claude 等受限模型对作品的使用。
 
-[英文准据文本](sources/LyPL-NA-v1-en-GB.md) | [简体中文参考译本](sources/LyPL-NA-v1-zh-Hans.md) | [发行版下载](https://github.com/LeonhardtHUST/LyPL/releases)
+[英文原始文本](sources/LyPL-NA-v1-en-GB.md) | [简体中文参考译本](sources/LyPL-NA-v1-zh-Hans.md) | [发行版下载](https://github.com/LeonhardtHUST/LyPL/releases)
 
 *法律效力以许可证正文为准。*
 
